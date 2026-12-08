@@ -92,6 +92,81 @@
     span.highlight {
       background-color: #ffffd0;
     }
+
+    .kernel-cves > summary {
+      color: #1772d0;
+      text-decoration: none;
+    }
+
+    .kernel-cves > summary:focus,
+    .kernel-cves > summary:hover {
+      color: #f09228;
+    }
+
+    .kernel-contribution {
+      position: relative;
+      margin: 1em 0;
+      padding-left: 1.25em;
+    }
+
+    .kernel-heading {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.25em 0.75em;
+    }
+
+    .kernel-heading > img {
+      position: absolute;
+      top: 0.15em;
+      left: 0;
+    }
+
+    .kernel-cves {
+      margin-top: 0.5em;
+    }
+
+    .kernel-cves > summary {
+      width: fit-content;
+      cursor: pointer;
+      list-style-position: outside;
+    }
+
+    .kernel-cves > ul {
+      margin: 0.5em 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .kernel-cves li {
+      display: grid;
+      grid-template-columns: 8.5em minmax(0, 1fr) auto;
+      align-items: baseline;
+      column-gap: 0.5em;
+    }
+
+    .kernel-cves li > a {
+      white-space: nowrap;
+    }
+
+    .kernel-cves li > span::before {
+      content: "— ";
+    }
+
+    @media (max-width: 600px) {
+      .kernel-cves li {
+        grid-template-columns: minmax(0, 1fr) auto;
+      }
+
+      .kernel-cves li > span {
+        grid-column: 1 / -1;
+        grid-row: 2;
+      }
+
+      .kernel-cves li > span::before {
+        content: none;
+      }
+    }
   </style>
   <link rel="icon" type="image/png" href="media/website_icon.png">
   <title>Shuai Shao - Homepage</title>
@@ -301,13 +376,29 @@
           <heading>Research</heading>
           <tr>
             <td>
-              <ul>
-                <li>
-                  <img src="media/logo.svg" width="12" alt="Linux" style="vertical-align:middle; margin-right:1px;"><strong>Linux Kernel Contributions</strong>:
-                  <a href="https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?qt=author&amp;q=shawnq1%40163%5C.com">Merged Patches (1)</a>,
-                  <a href="https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?qt=grep&amp;q=Reported-by%3A+.*shawnq1%40163%5C.com">Fixed Bugs (9)</a>
-                </li>
-              </ul>
+              <div class="kernel-contribution">
+                <!-- Patch/report counts checked on 2026-12-08 against torvalds/linux 36727e33dc6a. -->
+                <div class="kernel-heading">
+                  <img src="media/logo.svg" width="12" alt="Linux">
+                  <strong>Linux Kernel Contributions:</strong>
+                  <span>
+                    <a href="https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?qt=author&amp;q=shawnq1%40163%5C.com">Merged Patches (2)</a>,
+                    <a href="https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?qt=grep&amp;q=Reported-by%3A+.*shawnq1%40163%5C.com">Fixed Bugs (9)</a>
+                  </span>
+                </div>
+                <details class="kernel-cves">
+                  <summary>Selected CVEs (7)</summary>
+                  <ul role="list">
+                    <li><a href="https://www.cve.org/CVERecord?id=CVE-2026-143131">CVE-2026-143131</a> <span>The TEQL packet scheduler fails to validate network namespace boundaries.</span> <a href="https://git.kernel.org/linus/1ae84bdd736f8fab30180159996e1d193f8029ff">[ Patch ]</a></li>
+                    <li><a href="https://www.cve.org/CVERecord?id=CVE-2026-143130">CVE-2026-143130</a> <span>IFE leaks uninitialized buffer contents when encoding zero-valued metadata.</span> <a href="https://git.kernel.org/linus/7d02c07c738bf5c4b9a7d7ef498fbf465c446853">[ Patch ]</a></li>
+                    <li><a href="https://www.cve.org/CVERecord?id=CVE-2026-143129">CVE-2026-143129</a> <span>IFE egress reads past packet data without checking Ethernet header length.</span> <a href="https://git.kernel.org/linus/11dbce09083473249c3843ff31bf8d8fa01bdeef">[ Patch ]</a></li>
+                    <li><a href="https://www.cve.org/CVERecord?id=CVE-2026-139188">CVE-2026-139188</a> <span>Incorrect GSO length accounting leaves the packet scheduler in a soft lockup.</span> <a href="https://git.kernel.org/linus/c6648c9f3b51c5a8a3df470c1542b2aa378d88f9">[ Patch ]</a></li>
+                    <li><a href="https://www.cve.org/CVERecord?id=CVE-2026-139110">CVE-2026-139110</a> <span>AppArmor omits the required permission check when disconnecting a socket.</span> <a href="https://git.kernel.org/linus/049760746597cfd054c181fe850531be3c1e7358">[ Patch ]</a></li>
+                    <li><a href="https://www.cve.org/CVERecord?id=CVE-2026-99952">CVE-2026-99952</a> <span>statmount() writes one byte beyond the end of the buffer supplied by the caller.</span> <a href="https://git.kernel.org/linus/11eef75006819f4e71d04ca2b9a1fb1580854a55">[ Patch ]</a></li>
+                    <li><a href="https://www.cve.org/CVERecord?id=CVE-2026-99911">CVE-2026-99911</a> <span>mremap() loses userfaultfd tracking when merging two virtual memory areas.</span> <a href="https://git.kernel.org/linus/68cb098eadda190783f8f8bdf9fe764df59f7d32">[ Patch ]</a></li>
+                  </ul>
+                </details>
+              </div>
             </td>
           </tr>
         </table>
