@@ -93,11 +93,65 @@
       background-color: #ffffd0;
     }
 
+    .current-items {
+      margin-bottom: 0;
+    }
+
+    .history {
+      margin-bottom: 1em;
+    }
+
+    .history > summary {
+      display: block;
+      width: fit-content;
+      margin-left: 40px;
+      list-style: none;
+      cursor: pointer;
+    }
+
+    .history[open] .show-more,
+    .history:not([open]) .show-less {
+      display: none;
+    }
+
+    .history > ul {
+      margin: 0;
+    }
+
+    .publication img {
+      display: block;
+      margin-top: 3px;
+    }
+
+    .publication papertitle {
+      font-family: 'Roboto', Arial, sans-serif;
+      letter-spacing: -0.012em;
+    }
+
+    .paper-summary {
+      font-family: 'Roboto', Arial, sans-serif;
+      text-wrap: balance;
+    }
+
+    .paper-authors > * {
+      white-space: nowrap;
+    }
+
+    .paper-authors a:not([href]) {
+      color: #1772d0;
+    }
+
+    .history > summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .history > summary,
     .kernel-cves > summary {
       color: #1772d0;
       text-decoration: none;
     }
 
+    .history > summary:is(:focus-visible, :hover),
     .kernel-cves > summary:focus,
     .kernel-cves > summary:hover {
       color: #f09228;
@@ -119,7 +173,7 @@
     .kernel-heading > img {
       position: absolute;
       top: 0.15em;
-      left: 0;
+      left: 3px;
     }
 
     .kernel-cves {
@@ -245,7 +299,8 @@
           <heading><span style="font-size: 0.8em;">🔥</span>News</heading>
           <tr>
             <td>
-              <ul>
+              <ul class="current-items">
+                <li><strong>12/2026</strong> Our paper on <a href="">GIFF</a>, a fuzzer for OpenHarmony, was accepted to <strong>ICSE 2027 (SEIP)</strong>!&nbsp;🥳</li>
                 <li><strong>09/2026</strong> Appointed as a core member of the Information Service Center of THU's Graduate Student Union. </li>
                 <li><strong>09/2026</strong> Appointed as Director of the Sports Department of THSS's Graduate Student Union. </li>
                 <li><strong>09/2026</strong> Appointed as a core member of the Publicity Department of THSS's Graduate Youth League Committee. </li>
@@ -255,12 +310,14 @@
                 <li><strong>05/2026</strong> Awarded HNU CSEE's "Outstanding Communist Youth League Cadre". </li>
                 <li><strong>05/2026</strong> Awarded HNU's "Outstanding Communist Youth League Member". </li>
                 <li><strong>04/2026</strong> Awarded Hunan Province's "Outstanding Undergraduate Graduate". </li>
-                <li><strong>04/2026</strong> Awarded HNU's "Outstanding Undergraduate Graduate". </li>
-
-                <!-- 🔥 NOTE: below is old news  -->
-                <a href="javascript:toggleblock(&#39;old_news&#39;)">---- show more ----</a>
-
-                <div id="old_news" style="display: none;">
+              </ul>
+              <details class="history" id="old_news">
+                <summary>
+                  <span class="show-more">---- show more ----</span>
+                  <span class="show-less">---- show less ----</span>
+                </summary>
+                <ul>
+                  <li><strong>04/2026</strong> Awarded HNU's "Outstanding Undergraduate Graduate". </li>
                   <li><strong>12/2025</strong> Spoke at the Opening Ceremony of the <a href="https://mp.weixin.qq.com/s/RdWS32UqlYO7yGu4vM_V3Q">7th HNU Undergraduate Party Member Leadership Program</a>. </li>
                   <li><strong>11/2025</strong> Shared postgraduate recommendation experience at the <a href="https://mp.weixin.qq.com/s/E_HahxUmbu1dbw8VL6LrAQ">20th CSEE Career Planning Festival</a>. </li>
                   <li><strong>11/2025</strong> Proofread the book《编译原理及实践：ARM架构处理器视角》, which was officially published.</li>
@@ -269,9 +326,8 @@
                   <li><strong>10/2025</strong> Awarded the <img src="media/logo_award.png" width="15"><strong style='color:#c20000;'>National Scholarship</strong> for the 2024-2025 academic year. </li>
                   <li><strong>10/2025</strong> Published the article "<a href="https://app.gmdaily.cn/as/opened/n/2a4a525e8ee34533b768120b6c185038">我的大学这样从迷茫走向坚定</a>" in Guangming Daily. </li>
                   <li><strong>09/2025</strong> Admitted to 🎓<a href="https://www.tsinghua.edu.cn">Tsinghua University</a> for a master's degree in Software Engineering via recommendation (without entrance exam). </li>
-
-                </div>
-              </ul>
+                </ul>
+              </details>
             </td>
           </tr>
         </table>
@@ -355,18 +411,26 @@
           <heading>Positions</heading>
           <tr>
             <td>
-              <ul>
+              <ul class="current-items">
                 <li><strong>09/2026 - Now</strong> Core Member of the Information Service Center of THU's Graduate Student Union</li>
                 <li><strong>09/2026 - Now</strong> Core Member of the Publicity Department of THSS's Graduate Youth League Committee</li>
                 <li><strong>09/2026 - Now</strong> Director of the Sports Department of THSS's Graduate Student Union</li>
                 <li><strong>08/2026 - Now</strong> Class Monitor of THU's Software Engineering Master's Class 62</li>
                 <li><strong>06/2026 - Now</strong> Class Council Member of HNU Alumni Association (Class of 2026)</li>
-                <li><strong>10/2025 - 06/2026</strong> Class Monitor of the 7th HNU Undergraduate Party Member Leadership Program</li>
-                <li><strong>02/2025 - 06/2025</strong> Teaching Assistant for the Computer Systems course at Hunan University</li>
-                <li><strong>09/2024 - 08/2025</strong> Campus Ambassador for BYD Company Limited</li>
-                <li><strong>04/2023 - 05/2024</strong> Student Assistant at HNU Employment Guidance Center</li>
-                <li><strong>09/2022 - 06/2026</strong> Class Monitor of HNU's Computer Science and Technology Class 2201</li>
               </ul>
+              <details class="history" id="old_positions">
+                <summary>
+                  <span class="show-more">---- show more ----</span>
+                  <span class="show-less">---- show less ----</span>
+                </summary>
+                <ul>
+                  <li><strong>10/2025 - 06/2026</strong> Class Monitor of the 7th HNU Undergraduate Party Member Leadership Program</li>
+                  <li><strong>02/2025 - 06/2025</strong> Teaching Assistant for the Computer Systems course at Hunan University</li>
+                  <li><strong>09/2024 - 08/2025</strong> Campus Ambassador for BYD Company Limited</li>
+                  <li><strong>04/2023 - 05/2024</strong> Student Assistant at HNU Employment Guidance Center</li>
+                  <li><strong>09/2022 - 06/2026</strong> Class Monitor of HNU's Computer Science and Technology Class 2201</li>
+                </ul>
+              </details>
             </td>
           </tr>
         </table>
@@ -374,8 +438,36 @@
         <!-- Research  -->
         <table width="100%" align="center" border="0" cellspacing="0" cellpadding="20">
           <heading>Research</heading>
+          <tr class="publication" id="giff">
+            <td width="25%" valign="top">
+              <img src="publication/ICSE2027-SEIP-GIFF/overview.png" width="160" height="120"
+                alt="GIFF workflow and 24-hour branch coverage on OpenHarmony RenderService">
+            </td>
+            <td width="75%" valign="top">
+              <a href=""><papertitle>Fuzz Testing of OpenHarmony RenderService with Batch Relation Guided Interleaving</papertitle></a>
+              <div class="paper-authors">
+                <a>Yuheng Shen</a>,
+                <a>Yifei Chu</a>,
+                <strong>Shuai Shao</strong>,
+                <a>Yuanshen Huang</a>,
+                <a>Jianzhong Liu</a>,
+                <a>Junming Cao</a>,
+                <a>Yuanyi Li</a>,
+                <a>Heyuan Shi</a>,
+                <a>Qiang Zhang</a>,
+                <a>Zhuo Su</a>,
+                <a>Yu Jiang</a>
+              </div>
+              <em>International Conference on Software Engineering (<strong>ICSE 2027</strong>)</em>, SEIP Track
+              <div class="paper-links"><a href="">Paper</a> | <a href="">BibTeX</a></div>
+              <div class="paper-summary">
+                GIFF guides concurrency fuzzing by learning which rendering batches share state.
+                It uncovered 15 previously unknown data races in RenderService, all since fixed.
+              </div>
+            </td>
+          </tr>
           <tr>
-            <td>
+            <td colspan="2" style="padding-top: 0;">
               <div class="kernel-contribution">
                 <!-- Patch/report counts checked on 2026-12-08 against torvalds/linux 36727e33dc6a. -->
                 <div class="kernel-heading">
